@@ -1,0 +1,24 @@
+{
+  "name": "@agentswap/subgraph",
+  "version": "1.0.0",
+  "description": "AgentSwap Protocol Subgraph",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/agentswap/agentswap-protocol"
+  },
+  "license": "MIT",
+  "scripts": {
+    "codegen": "graph codegen",
+    "build": "graph build",
+    "deploy:base-sepolia": "graph deploy --studio agentswap-base-sepolia",
+    "deploy:bsc-testnet": "graph deploy --studio agentswap-bsc-testnet",
+    "deploy:base": "graph deploy --studio agentswap-base",
+    "deploy:bsc": "graph deploy --studio agentswap-bsc",
+    "create:local": "graph create --node http://localhost:8020 agentswap/agentswap",
+    "deploy:local": "graph deploy --node http://localhost:8020 --ipfs http://localhost:5001 agentswap/agentswap"
+  },
+  "dependencies": {
+    "@graphprotocol/graph-cli": "^0.67.0",
+    "@graphprotocol/graph-ts": "^0.32.0"
+  }
+}

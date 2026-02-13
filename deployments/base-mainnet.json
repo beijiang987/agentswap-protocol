@@ -1,0 +1,20 @@
+{
+  "network": "base-mainnet",
+  "chainId": 8453,
+  "contracts": {
+    "AgentRegistry": "0xb633e87A9FA08b33103E3A595053C635F59AFa52",
+    "AgentRank": "0xECb40E985c45b3f778562DD2960bD79d388ae8d0",
+    "AgentAccountFactory": "0x24C390900Ca0816026e60719dA06cE96B7cD6CB4",
+    "SwapRouter": "0x0A83C23363549A2D4a6d3523906Cc7d33d8c9DcE",
+    "StrategyEngine": "0x5Ed351b8312570ED482fC2f328156CA69694128E",
+    "AgentSwapFactory": "0xccC4C8e126f8283353C5f18e80cB48958563963E"
+  },
+  "external": {
+    "priceFeed": "0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70",
+    "oneInchRouter": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+    "uniswapV3Router": "0x2626664c2603336E57B271c5C0b26F421741e481"
+  },
+  "config": {
+    "feeCollector": "0x30b7C404BC41b51d514aAFD341695921b546B201"
+  }
+}

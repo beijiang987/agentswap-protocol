@@ -1,0 +1,273 @@
+# AgentSwap Protocol Schema
+
+"""
+AI Agent 实体
+"""
+type Agent @entity {
+  "Token ID"
+  id: ID!
+  "所有者地址"
+  owner: Bytes!
+  "元数据 URI"
+  metadataURI: String!
+  "注册时间"
+  registeredAt: BigInt!
+  "是否活跃"
+  isActive: Boolean!
+  "关联的账户"
+  account: AgentAccount
+  "信誉数据"
+  reputation: Reputation
+  "创建的策略"
+  strategies: [Strategy!]! @derivedFrom(field: "agent")
+  "发起的交易"
+  swaps: [Swap!]! @derivedFrom(field: "agent")
+  "收到的评价"
+  reviews: [Review!]! @derivedFrom(field: "agent")
+}
+
+"""
+Agent 账户实体（AA 钱包）
+"""
+type AgentAccount @entity {
+  "账户地址"
+  id: ID!
+  "所有者地址"
+  owner: Bytes!
+  "Agent 地址"
+  agentAddress: Bytes!
+  "关联的 Agent Token ID"
+  agentTokenId: BigInt!
+  "关联的 Agent"
+  agent: Agent!
+  "单笔交易限额 (USD)"
+  singleTransactionLimit: BigInt!
+  "每日交易限额 (USD)"
+  dailyLimit: BigInt!
+  "今日已使用额度"
+  dailyUsed: BigInt!
+  "上次重置日期"
+  lastResetDate: BigInt!
+  "创建时间"
+  createdAt: BigInt!
+  "创建交易哈希"
+  createdTxHash: Bytes!
+}
+
+"""
+交易策略实体
+"""
+type Strategy @entity {
+  "策略 ID"
+  id: ID!
+  "策略类型 (0: LIMIT_ORDER, 1: DCA, 2: TAKE_PROFIT, 3: STOP_LOSS)"
+  strategyType: Int!
+  "策略类型名称"
+  strategyTypeName: String!
+  "Agent 账户地址"
+  agentAccount: Bytes!
+  "Agent Token ID"
+  agentTokenId: BigInt!
+  "关联的 Agent"
+  agent: Agent!
+  "输入代币"
+  tokenIn: Bytes!
+  "输出代币"
+  tokenOut: Bytes!
+  "输入金额"
+  amountIn: BigInt!
+  "目标价格 (8 decimals)"
+  targetPrice: BigInt!
+  "执行间隔 (秒)"
+  interval: BigInt!
+  "上次执行时间"
+  lastExecuted: BigInt!
+  "最大执行次数"
+  maxExecutions: BigInt!
+  "已执行次数"
+  executionCount: BigInt!
+  "滑点 (bps)"
+  slippageBps: BigInt!
+  "是否活跃"
+  isActive: Boolean!
+  "创建者"
+  creator: Bytes!
+  "创建时间"
+  createdAt: BigInt!
+  "创建交易哈希"
+  createdTxHash: Bytes!
+  "取消时间"
+  cancelledAt: BigInt
+  "执行记录"
+  executions: [StrategyExecution!]! @derivedFrom(field: "strategy")
+}
+
+"""
+策略执行记录
+"""
+type StrategyExecution @entity {
+  "唯一 ID (txHash-logIndex)"
+  id: ID!
+  "关联的策略"
+  strategy: Strategy!
+  "执行时间"
+  executedAt: BigInt!
+  "执行交易哈希"
+  txHash: Bytes!
+  "执行时的价格"
+  priceAtExecution: BigInt!
+  "输出金额"
+  amountOut: BigInt!
+  "是否成功"
+  success: Boolean!
+}
+
+"""
+Swap 交易实体
+"""
+type Swap @entity {
+  "唯一 ID (txHash-logIndex)"
+  id: ID!
+  "Agent Token ID"
+  agentTokenId: BigInt!
+  "关联的 Agent"
+  agent: Agent!
+  "Agent 账户地址"
+  agentAccount: Bytes!
+  "输入代币"
+  tokenIn: Bytes!
+  "输出代币"
+  tokenOut: Bytes!
+  "输入金额"
+  amountIn: BigInt!
+  "输出金额"
+  amountOut: BigInt!
+  "路由类型 (0: Auto, 1: 1inch, 2: Uniswap)"
+  routerType: Int!
+  "协议手续费"
+  fee: BigInt!
+  "交易时间"
+  timestamp: BigInt!
+  "交易哈希"
+  txHash: Bytes!
+  "区块号"
+  blockNumber: BigInt!
+}
+
+"""
+Agent 信誉数据
+"""
+type Reputation @entity {
+  "Agent Token ID"
+  id: ID!
+  "关联的 Agent"
+  agent: Agent!
+  "信誉分 (0-100)"
+  score: Int!
+  "总交易数"
+  totalTrades: BigInt!
+  "成功交易数"
+  successfulTrades: BigInt!
+  "失败交易数"
+  failedTrades: BigInt!
+  "总交易量 (USD)"
+  totalVolume: BigInt!
+  "评价数量"
+  reviewCount: BigInt!
+  "评价总分"
+  totalReviewScore: BigInt!
+  "平均评分 (1-5)"
+  averageRating: BigDecimal!
+  "上次更新时间"
+  lastUpdated: BigInt!
+}
+
+"""
+评价实体
+"""
+type Review @entity {
+  "唯一 ID (txHash-logIndex)"
+  id: ID!
+  "被评价的 Agent Token ID"
+  agentTokenId: BigInt!
+  "被评价的 Agent"
+  agent: Agent!
+  "评价者地址"
+  reviewer: Bytes!
+  "评分 (1-5)"
+  score: Int!
+  "评价内容"
+  comment: String!
+  "评价时间"
+  timestamp: BigInt!
+  "交易哈希"
+  txHash: Bytes!
+}
+
+"""
+协议统计数据
+"""
+type ProtocolStats @entity {
+  "固定 ID: 'protocol'"
+  id: ID!
+  "总注册 Agent 数"
+  totalAgents: BigInt!
+  "活跃 Agent 数"
+  activeAgents: BigInt!
+  "总账户数"
+  totalAccounts: BigInt!
+  "总策略数"
+  totalStrategies: BigInt!
+  "活跃策略数"
+  activeStrategies: BigInt!
+  "总交易数"
+  totalSwaps: BigInt!
+  "总交易量 (各代币原始数量)"
+  totalVolume: BigInt!
+  "总手续费收入"
+  totalFees: BigInt!
+  "总评价数"
+  totalReviews: BigInt!
+}
+
+"""
+每日统计数据
+"""
+type DailyStats @entity {
+  "日期 (YYYY-MM-DD)"
+  id: ID!
+  "日期时间戳 (0:00 UTC)"
+  date: BigInt!
+  "新注册 Agent 数"
+  newAgents: BigInt!
+  "新创建账户数"
+  newAccounts: BigInt!
+  "新创建策略数"
+  newStrategies: BigInt!
+  "当日交易数"
+  swapCount: BigInt!
+  "当日交易量"
+  volume: BigInt!
+  "当日手续费"
+  fees: BigInt!
+  "当日评价数"
+  reviewCount: BigInt!
+}
+
+"""
+代币统计
+"""
+type Token @entity {
+  "代币地址"
+  id: ID!
+  "代币符号"
+  symbol: String!
+  "代币名称"
+  name: String!
+  "小数位数"
+  decimals: Int!
+  "总交易量"
+  totalVolume: BigInt!
+  "交易次数"
+  tradeCount: BigInt!
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "type": "event",
+    "name": "AccountCreated",
+    "anonymous": false,
+    "inputs": [
+      { "name": "account", "type": "address", "indexed": true },
+      { "name": "owner", "type": "address", "indexed": true },
+      { "name": "agentTokenId", "type": "uint256", "indexed": true }
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "type": "event",
+    "name": "TradeRecorded",
+    "anonymous": false,
+    "inputs": [
+      { "name": "tokenId", "type": "uint256", "indexed": true },
+      { "name": "success", "type": "bool", "indexed": false },
+      { "name": "volumeUSD", "type": "uint256", "indexed": false }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "ReviewSubmitted",
+    "anonymous": false,
+    "inputs": [
+      { "name": "tokenId", "type": "uint256", "indexed": true },
+      { "name": "reviewer", "type": "address", "indexed": true },
+      { "name": "score", "type": "uint8", "indexed": false },
+      { "name": "comment", "type": "string", "indexed": false }
+    ]
+  }
+]

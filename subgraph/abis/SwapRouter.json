@@ -1,0 +1,16 @@
+[
+  {
+    "type": "event",
+    "name": "SwapExecuted",
+    "anonymous": false,
+    "inputs": [
+      { "name": "agentTokenId", "type": "uint256", "indexed": true },
+      { "name": "tokenIn", "type": "address", "indexed": true },
+      { "name": "tokenOut", "type": "address", "indexed": true },
+      { "name": "amountIn", "type": "uint256", "indexed": false },
+      { "name": "amountOut", "type": "uint256", "indexed": false },
+      { "name": "routerType", "type": "uint8", "indexed": false },
+      { "name": "fee", "type": "uint256", "indexed": false }
+    ]
+  }
+]

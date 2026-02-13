@@ -1,0 +1,17 @@
+{
+  "network": "bsc-testnet",
+  "chainId": 97,
+  "contracts": {
+    "AgentRegistry": "0x28e6fc53698Ba883b45353154A30c404199527ef",
+    "AgentRank": "0xB0f919efaFc09c4BDC529eD5F1Ffb8655405C595",
+    "AgentAccountFactory": "0xD3dF615129D640Af34Be9BDDa260d13aaB04d7a4",
+    "SwapRouter": "0xc834c1FF82653E8f5625d56d618E690DeD5d7A1a",
+    "StrategyEngine": "0x209619d91dCE5E9046295832D210D712aF011C19",
+    "AgentSwapFactory": "0x4305662Ace3C65c63e495D3a2a14db8985C3e03C"
+  },
+  "external": {
+    "priceFeed": "0x2514895c72f50D8bd4B4F9b1110F0D6bD2c97526",
+    "oneInchRouter": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+    "pancakeSwapV3Router": "0x1b81D678ffb9C0263b24A97847620C99d213eB14"
+  }
+}

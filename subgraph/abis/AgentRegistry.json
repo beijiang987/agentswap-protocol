@@ -1,0 +1,29 @@
+[
+  {
+    "type": "event",
+    "name": "AgentRegistered",
+    "anonymous": false,
+    "inputs": [
+      { "name": "tokenId", "type": "uint256", "indexed": true },
+      { "name": "owner", "type": "address", "indexed": true },
+      { "name": "metadataURI", "type": "string", "indexed": false }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "AgentDeactivated",
+    "anonymous": false,
+    "inputs": [
+      { "name": "tokenId", "type": "uint256", "indexed": true }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "MetadataUpdated",
+    "anonymous": false,
+    "inputs": [
+      { "name": "tokenId", "type": "uint256", "indexed": true },
+      { "name": "metadataURI", "type": "string", "indexed": false }
+    ]
+  }
+]

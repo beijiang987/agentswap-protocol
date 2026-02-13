@@ -1,0 +1,17 @@
+{
+  "network": "base-sepolia",
+  "chainId": 84532,
+  "contracts": {
+    "AgentRegistry": "0x4FB9c99C2A39Af70623Ce5641ecE4F2F409408fe",
+    "AgentRank": "0xa1059a111d73f01A2E42934C0C9Ff8b9053899a0",
+    "AgentAccountFactory": "0x5498cBfC8F1373542493565b6498F9FB7f06dCdE",
+    "SwapRouter": "0x9112A8A31597F8941DCaEdb9Eae720B31ac67c3e",
+    "StrategyEngine": "0xCb0fD74B5E8D5007eD662BBBB77760527A6CAb59",
+    "AgentSwapFactory": "0x31Bf017Ce8B5e1Cc1642C634C3234604FfE7aFdb"
+  },
+  "external": {
+    "priceFeed": "0x4Adc67D868fC17D5e62fd79aAd70b447a8C40cd3",
+    "oneInchRouter": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+    "uniswapV3Router": "0x94cC0AaC535CCDB3C01d6787D6413C739ae12bc4"
+  }
+}

@@ -1,0 +1,143 @@
+specVersion: 0.0.5
+schema:
+  file: ./schema.graphql
+dataSources:
+  # AgentRegistry
+  - kind: ethereum
+    name: AgentRegistry
+    network: base
+    source:
+      address: "0xb633e87A9FA08b33103E3A595053C635F59AFa52"
+      abi: AgentRegistry
+      startBlock: 42045680
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Agent
+        - ProtocolStats
+        - DailyStats
+      abis:
+        - name: AgentRegistry
+          file: ./abis/AgentRegistry.json
+      eventHandlers:
+        - event: AgentRegistered(indexed uint256,indexed address,string)
+          handler: handleAgentRegistered
+        - event: AgentDeactivated(indexed uint256)
+          handler: handleAgentDeactivated
+        - event: MetadataUpdated(indexed uint256,string)
+          handler: handleMetadataUpdated
+      file: ./src/mappings/agentRegistry.ts
+
+  # AgentAccountFactory
+  - kind: ethereum
+    name: AgentAccountFactory
+    network: base
+    source:
+      address: "0x24C390900Ca0816026e60719dA06cE96B7cD6CB4"
+      abi: AgentAccountFactory
+      startBlock: 42045680
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - AgentAccount
+        - ProtocolStats
+        - DailyStats
+      abis:
+        - name: AgentAccountFactory
+          file: ./abis/AgentAccountFactory.json
+        - name: AgentAccount
+          file: ./abis/AgentAccount.json
+      eventHandlers:
+        - event: AccountCreated(indexed address,indexed address,indexed uint256)
+          handler: handleAccountCreated
+      file: ./src/mappings/agentAccountFactory.ts
+
+  # SwapRouter
+  - kind: ethereum
+    name: SwapRouter
+    network: base
+    source:
+      address: "0x0A83C23363549A2D4a6d3523906Cc7d33d8c9DcE"
+      abi: SwapRouter
+      startBlock: 42045680
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Swap
+        - Agent
+        - Reputation
+        - Token
+        - ProtocolStats
+        - DailyStats
+      abis:
+        - name: SwapRouter
+          file: ./abis/SwapRouter.json
+        - name: ERC20
+          file: ./abis/ERC20.json
+      eventHandlers:
+        - event: SwapExecuted(indexed uint256,indexed address,indexed address,uint256,uint256,uint8,uint256)
+          handler: handleSwapExecuted
+      file: ./src/mappings/swapRouter.ts
+
+  # StrategyEngine
+  - kind: ethereum
+    name: StrategyEngine
+    network: base
+    source:
+      address: "0x5Ed351b8312570ED482fC2f328156CA69694128E"
+      abi: StrategyEngine
+      startBlock: 42045680
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Strategy
+        - StrategyExecution
+        - ProtocolStats
+        - DailyStats
+      abis:
+        - name: StrategyEngine
+          file: ./abis/StrategyEngine.json
+      eventHandlers:
+        - event: StrategyCreated(indexed uint256,indexed address,uint8)
+          handler: handleStrategyCreated
+        - event: StrategyCancelled(indexed uint256)
+          handler: handleStrategyCancelled
+        - event: StrategyExecuted(indexed uint256,uint256,uint256)
+          handler: handleStrategyExecuted
+      file: ./src/mappings/strategyEngine.ts
+
+  # AgentRank
+  - kind: ethereum
+    name: AgentRank
+    network: base
+    source:
+      address: "0xECb40E985c45b3f778562DD2960bD79d388ae8d0"
+      abi: AgentRank
+      startBlock: 42045680
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Reputation
+        - Review
+        - Agent
+        - ProtocolStats
+        - DailyStats
+      abis:
+        - name: AgentRank
+          file: ./abis/AgentRank.json
+      eventHandlers:
+        - event: TradeRecorded(indexed uint256,bool,uint256)
+          handler: handleTradeRecorded
+        - event: ReviewSubmitted(indexed uint256,indexed address,uint8,string)
+          handler: handleReviewSubmitted
+      file: ./src/mappings/agentRank.ts

@@ -1,0 +1,60 @@
+[
+  {
+    "type": "event",
+    "name": "StrategyCreated",
+    "anonymous": false,
+    "inputs": [
+      { "name": "strategyId", "type": "uint256", "indexed": true },
+      { "name": "agentAccount", "type": "address", "indexed": true },
+      { "name": "strategyType", "type": "uint8", "indexed": false }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "StrategyCancelled",
+    "anonymous": false,
+    "inputs": [
+      { "name": "strategyId", "type": "uint256", "indexed": true }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "StrategyExecuted",
+    "anonymous": false,
+    "inputs": [
+      { "name": "strategyId", "type": "uint256", "indexed": true },
+      { "name": "priceAtExecution", "type": "uint256", "indexed": false },
+      { "name": "amountOut", "type": "uint256", "indexed": false }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "getStrategy",
+    "stateMutability": "view",
+    "inputs": [
+      { "name": "strategyId", "type": "uint256" }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple",
+        "components": [
+          { "name": "strategyType", "type": "uint8" },
+          { "name": "agentAccountAddress", "type": "address" },
+          { "name": "agentTokenId", "type": "uint256" },
+          { "name": "tokenIn", "type": "address" },
+          { "name": "tokenOut", "type": "address" },
+          { "name": "amountIn", "type": "uint256" },
+          { "name": "targetPrice", "type": "uint256" },
+          { "name": "interval", "type": "uint256" },
+          { "name": "lastExecuted", "type": "uint256" },
+          { "name": "maxExecutions", "type": "uint256" },
+          { "name": "executionCount", "type": "uint256" },
+          { "name": "slippageBps", "type": "uint256" },
+          { "name": "isActive", "type": "bool" },
+          { "name": "creator", "type": "address" }
+        ]
+      }
+    ]
+  }
+]
